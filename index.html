@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>828Sk8te — Roll Into Fun | Western North Carolina's Family Skate Spot</title>
+<meta name="description" content="828Sk8te is Western North Carolina's family-owned roller skating rink. Open skate, birthday parties, adult glow nights, and a full arcade — fun for ages 3 to 103.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+  /* ---------------------------------------------------------
+     828Sk8te — design tokens
+     ink        #100c29  page background, deepest rink-at-night navy
+     ink-2      #1a1440  panel / card background
+     ink-3      #241c56  raised card / hover background
+     violet     #3a2c86  hairline borders on dark
+     pink       #ff3e7f  primary neon accent (hot pink)
+     amber      #ffb238  secondary neon accent (warm glow)
+     teal       #2fe6c4  tertiary accent (CTA / links)
+     cream      #fff8f0  light section background / light text
+     ink-soft   #c9c3ea  muted body copy on dark
+  --------------------------------------------------------- */
+  :root{
+    --ink:#100c29;
+    --ink-2:#180f3d;
+    --ink-3:#241a5c;
+    --violet:#372a72;
+    --pink:#ff3e7f;
+    --pink-dim:#c22a5e;
+    --amber:#ffb238;
+    --teal:#2fe6c4;
+    --cream:#fff9f2;
+    --ink-soft:#c9c2e8;
+    --ink-faint:#8e86b8;
+    --radius:22px;
+    --maxw:1200px;
+    --font-display:'Bungee', system-ui, sans-serif;
+    --font-body:'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:400;letter-spacing:.01em;}
+  p{margin:0;}
+  section{position:relative;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  ::selection{background:var(--pink);color:var(--ink);}
+
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  }
+
+  /* ---------- utility ---------- */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-body);font-weight:700;
+    font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:20px;height:2px;background:var(--teal);display:inline-block;border-radius:2px;}
+  .section-head{max-width:640px;margin:0 0 46px;}
+  .section-head h2{font-size:clamp(2rem,4.2vw,2.9rem);line-height:1.12;color:var(--cream);}
+  .section-head p{margin-top:16px;color:var(--ink-soft);font-size:1.05rem;max-width:56ch;}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:var(--font-body);font-weight:700;font-size:.98rem;
+    padding:15px 28px;border-radius:999px;border:none;cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:linear-gradient(95deg,var(--pink),var(--amber));
+    color:#1a0e1c;
+    box-shadow:0 10px 30px -8px rgba(255,62,127,.65);
+  }
+  .btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 38px -8px rgba(255,62,127,.8);}
+  .btn-ghost{
+    background:rgba(255,249,242,.06);
+    color:var(--cream);
+    border:1.5px solid rgba(255,249,242,.28);
+    backdrop-filter:blur(6px);
+  }
+  .btn-ghost:hover{background:rgba(255,249,242,.14);border-color:var(--teal);transform:translateY(-3px);}
+  .btn-block{width:100%;}
+
+  .pill-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,249,242,.07);
+    border:1px solid rgba(255,249,242,.16);
+    padding:9px 16px 9px 12px;border-radius:999px;
+    font-size:.85rem;font-weight:600;color:var(--cream);
+  }
+  .pill-tag svg{width:16px;height:16px;flex:none;color:var(--amber);}
+
+  /* ---------- icon defaults ---------- */
+  .icon{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+
+  /* ---------- reveal-on-scroll ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1);}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+  .reveal-stagger > *{transition-delay:calc(var(--i,0) * 90ms);}
+
+  /* ===================== NAV ===================== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:18px 0;
+    transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+  }
+  header.scrolled{
+    background:rgba(16,12,41,.86);
+    backdrop-filter:blur(14px) saturate(140%);
+    padding:12px 0;
+    box-shadow:0 8px 30px -14px rgba(0,0,0,.6);
+    border-bottom:1px solid rgba(255,249,242,.08);
+  }
+  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.28rem;color:var(--cream);}
+  .logo .dot{color:var(--pink);}
+  .logo svg{width:34px;height:34px;color:var(--amber);}
+  nav.primary-links{display:flex;gap:34px;}
+  nav.primary-links a{
+    font-weight:600;font-size:.95rem;color:var(--ink-soft);
+    position:relative;padding:6px 0;transition:color .2s ease;
+  }
+  nav.primary-links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+    background:linear-gradient(90deg,var(--pink),var(--teal));
+    transition:width .25s ease;border-radius:2px;
+  }
+  nav.primary-links a:hover{color:var(--cream);}
+  nav.primary-links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .nav-cta .btn{padding:12px 22px;font-size:.9rem;}
+  .burger{display:none;background:none;border:1.5px solid rgba(255,249,242,.3);border-radius:12px;width:46px;height:46px;color:var(--cream);cursor:pointer;align-items:center;justify-content:center;}
+  .burger svg{width:22px;height:22px;}
+
+  .mobile-panel{
+    position:fixed;inset:0;background:rgba(16,12,41,.98);backdrop-filter:blur(10px);
+    z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  .mobile-panel.open{opacity:1;pointer-events:auto;}
+  .mobile-panel a{font-family:var(--font-display);font-size:1.5rem;color:var(--cream);}
+  .mobile-panel .btn{margin-top:10px;}
+
+  /* ===================== HERO ===================== */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding:150px 0 110px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:-2;
+    background:
+      radial-gradient(60% 55% at 82% 8%, rgba(255,178,56,.30), transparent 60%),
+      radial-gradient(55% 60% at 8% 92%, rgba(255,62,127,.30), transparent 60%);
+  }
+  .hero-photo{
+    position:absolute;inset:0;z-index:-3;
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
+  .hero-photo::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(16,12,41,.55) 0%, rgba(16,12,41,.86) 62%, var(--ink) 100%),
+      linear-gradient(100deg, rgba(16,12,41,.92) 10%, rgba(16,12,41,.35) 48%, rgba(16,12,41,.7) 100%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
+  .hero h1{
+    font-size:clamp(2.6rem,6.4vw,5rem);
+    line-height:.98;
+    background:linear-gradient(100deg,var(--cream) 20%, var(--amber) 55%, var(--pink) 85%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 60px rgba(255,62,127,.25);
+  }
+  .hero .lede{
+    margin-top:22px;font-size:1.18rem;color:var(--ink-soft);max-width:44ch;font-weight:500;
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:34px;}
+  .hero-side{
+    background:rgba(24,15,61,.55);
+    border:1px solid rgba(255,249,242,.14);
+    border-radius:var(--radius);
+    padding:26px;
+    backdrop-filter:blur(10px);
+  }
+  .hero-side .h-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);font-weight:700;}
+  .hero-side ul{margin-top:16px;display:flex;flex-direction:column;gap:14px;}
+  .hero-side li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:.96rem;color:var(--cream);}
+  .hero-side li svg{color:var(--pink);width:20px;height:20px;flex:none;}
+  .scroll-cue{
+    position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    color:var(--ink-faint);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  }
+  .scroll-cue .rail{width:2px;height:36px;background:linear-gradient(180deg,var(--pink),transparent);border-radius:2px;overflow:hidden;position:relative;}
+  .scroll-cue .rail::after{content:"";position:absolute;top:-40%;left:0;width:100%;height:40%;background:var(--cream);animation:railmove 1.8s ease-in-out infinite;}
+  @keyframes railmove{0%{top:-40%;}100%{top:100%;}}
+
+  /* ===================== TRAIL DIVIDER (signature) ===================== */
+  .trail{width:100%;display:block;margin:0;line-height:0;}
+  .trail svg{width:100%;height:auto;display:block;}
+  .trail-dot{ offset-rotate:0deg; }
+
+  /* ===================== MARQUEE STRIP ===================== */
+  .strip{
+    background:var(--pink);
+    color:var(--ink);
+    overflow:hidden;
+    padding:14px 0;
+    border-top:2px solid var(--ink);
+    border-bottom:2px solid var(--ink);
+  }
+  .strip-track{display:flex;width:max-content;animation:marquee 28s linear infinite;}
+  .strip-track span{
+    display:flex;align-items:center;gap:14px;
+    font-family:var(--font-display);font-size:1.05rem;padding:0 26px;white-space:nowrap;
+  }
+  .strip-track span svg{width:18px;height:18px;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ===================== ABOUT ===================== */
+  .about{padding:120px 0 100px;}
+  .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center;}
+  .about-media{position:relative;}
+  .about-media .frame{
+    border-radius:var(--radius);overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.7);
+    border:1px solid rgba(255,249,242,.1);
+  }
+  .about-media .frame img{aspect-ratio:4/5;object-fit:cover;}
+  .about-media .float-card{
+    position:absolute;bottom:-28px;right:-24px;
+    background:var(--ink-2);border:1px solid var(--violet);
+    border-radius:18px;padding:18px 22px;
+    display:flex;align-items:center;gap:14px;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.7);
+    max-width:230px;
+  }
+  .about-media .float-card svg{width:34px;height:34px;color:var(--amber);flex:none;}
+  .about-media .float-card strong{display:block;font-size:1.4rem;font-family:var(--font-display);color:var(--cream);}
+  .about-media .float-card span{font-size:.8rem;color:var(--ink-soft);}
+  .about-copy p{color:var(--ink-soft);font-size:1.06rem;margin-top:18px;}
+  .about-list{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .about-list li{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;font-weight:600;color:var(--cream);}
+  .about-list li svg{color:var(--teal);width:20px;height:20px;flex:none;margin-top:2px;}
+
+  /* ===================== SESSIONS ===================== */
+  .sessions{padding:100px 0;background:var(--ink-2);border-top:1px solid var(--violet);border-bottom:1px solid var(--violet);}
+  .session-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .session-card{
+    background:linear-gradient(165deg, rgba(255,249,242,.05), rgba(255,249,242,.015));
+    border:1px solid rgba(255,249,242,.12);
+    border-radius:var(--radius);
+    padding:30px 26px;
+    display:flex;flex-direction:column;gap:14px;
+    transition:transform .3s ease, border-color .3s ease, background .3s ease;
+    position:relative;overflow:hidden;
+  }
+  .session-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--pink),var(--amber));
+    transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+  }
+  .session-card:hover{transform:translateY(-6px);border-color:rgba(255,62,127,.5);background:rgba(255,249,242,.06);}
+  .session-card:hover::before{transform:scaleX(1);}
+  .session-card .ic{
+    width:52px;height:52px;border-radius:14px;
+    background:rgba(255,178,56,.14);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--amber);
+  }
+  .session-card .ic svg{width:26px;height:26px;}
+  .session-card h3{font-family:var(--font-body);font-weight:800;font-size:1.18rem;color:var(--cream);}
+  .session-card .when{font-size:.82rem;color:var(--teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+  .session-card p{color:var(--ink-soft);font-size:.95rem;}
+  .session-card .price{margin-top:auto;padding-top:14px;border-top:1px dashed rgba(255,249,242,.18);font-weight:800;color:var(--cream);font-size:1.05rem;}
+  .session-card .price small{color:var(--ink-faint);font-weight:600;font-size:.78rem;}
+
+  /* ===================== PARTIES ===================== */
+  .parties{padding:110px 0;}
+  .party-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start;}
+  .party-media{position:sticky;top:120px;}
+  .party-media .frame{border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,249,242,.1);box-shadow:0 40px 80px -30px rgba(0,0,0,.7);}
+  .party-media img{aspect-ratio:3/4;object-fit:cover;}
+  .party-cards{display:flex;flex-direction:column;gap:18px;}
+  .party-card{
+    display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;
+    background:var(--ink-2);border:1px solid var(--violet);border-radius:18px;padding:22px 24px;
+    transition:border-color .3s ease, transform .3s ease;
+  }
+  .party-card:hover{border-color:var(--pink);transform:translateX(4px);}
+  .party-card .badge{
+    font-family:var(--font-display);font-size:.7rem;color:var(--ink);
+    background:var(--teal);padding:6px 10px;border-radius:8px;white-space:nowrap;height:fit-content;
+  }
+  .party-card.featured .badge{background:var(--pink);color:var(--cream);}
+  .party-card h4{font-family:var(--font-body);font-weight:800;font-size:1.1rem;color:var(--cream);margin-bottom:6px;}
+  .party-card p{color:var(--ink-soft);font-size:.92rem;}
+  .party-card .pcost{text-align:right;font-family:var(--font-display);font-size:1.3rem;color:var(--amber);white-space:nowrap;}
+  .party-card .pcost small{display:block;font-family:var(--font-body);font-size:.68rem;color:var(--ink-faint);font-weight:700;text-transform:uppercase;}
+
+  /* ===================== AMENITIES ===================== */
+  .amenities{padding:100px 0;background:var(--ink-2);border-top:1px solid var(--violet);border-bottom:1px solid var(--violet);}
+  .amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .amen-card{
+    text-align:center;padding:28px 18px;border-radius:18px;
+    border:1px solid rgba(255,249,242,.1);
+    transition:transform .3s ease, background .3s ease;
+  }
+  .amen-card:hover{transform:translateY(-5px);background:rgba(255,249,242,.05);}
+  .amen-card .ic{
+    width:56px;height:56px;border-radius:50%;margin:0 auto 16px;
+    display:flex;align-items:center;justify-content:center;
+    background:conic-gradient(from 210deg, var(--pink), var(--amber), var(--teal), var(--pink));
+    padding:2px;
+  }
+  .amen-card .ic span{
+    width:100%;height:100%;border-radius:50%;background:var(--ink-2);
+    display:flex;align-items:center;justify-content:center;color:var(--cream);
+  }
+  .amen-card .ic svg{width:24px;height:24px;}
+  .amen-card h4{font-family:var(--font-body);font-weight:800;font-size:1rem;color:var(--cream);}
+  .amen-card p{margin-top:8px;font-size:.86rem;color:var(--ink-soft);}
+
+  /* ===================== GALLERY ===================== */
+  .gallery{padding:110px 0;}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:190px;
+    gap:14px;
+  }
+  .gallery-grid a{
+    position:relative;border-radius:16px;overflow:hidden;display:block;
+    border:1px solid rgba(255,249,242,.1);
+  }
+  .gallery-grid a img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1);}
+  .gallery-grid a:hover img{transform:scale(1.09);}
+  .gallery-grid a::after{
+    content:attr(data-cap);position:absolute;left:0;right:0;bottom:0;padding:14px;
+    font-size:.82rem;font-weight:700;color:var(--cream);
+    background:linear-gradient(0deg, rgba(16,12,41,.92), transparent);
+    opacity:0;transform:translateY(8px);transition:opacity .3s ease, transform .3s ease;
+  }
+  .gallery-grid a:hover::after{opacity:1;transform:translateY(0);}
+  .gallery-grid a.tall{grid-row:span 2;}
+  .gallery-grid a.wide{grid-column:span 2;}
+
+  /* ===================== TESTIMONIALS ===================== */
+  .testi{padding:100px 0;background:var(--ink-2);border-top:1px solid var(--violet);border-bottom:1px solid var(--violet);}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testi-card{
+    background:var(--ink);border:1px solid rgba(255,249,242,.1);border-radius:var(--radius);
+    padding:30px 26px;display:flex;flex-direction:column;gap:16px;
+  }
+  .testi-card .stars{display:flex;gap:4px;color:var(--amber);}
+  .testi-card .stars svg{width:17px;height:17px;fill:currentColor;stroke:none;}
+  .testi-card p{color:var(--cream);font-size:1rem;font-style:italic;}
+  .testi-card .who{display:flex;align-items:center;gap:12px;margin-top:auto;}
+  .testi-card .avatar{
+    width:42px;height:42px;border-radius:50%;
+    background:linear-gradient(135deg,var(--pink),var(--amber));
+    display:flex;align-items:center;justify-content:center;font-family:var(--font-display);color:var(--ink);font-size:.9rem;
+  }
+  .testi-card .who strong{display:block;font-size:.9rem;color:var(--cream);}
+  .testi-card .who span{font-size:.78rem;color:var(--ink-faint);}
+
+  /* ===================== HOURS / VISIT ===================== */
+  .visit{padding:110px 0;}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;}
+  .hours-table{width:100%;border-collapse:collapse;margin-top:24px;}
+  .hours-table tr{border-bottom:1px solid rgba(255,249,242,.1);}
+  .hours-table td{padding:14px 4px;font-size:.98rem;}
+  .hours-table td:first-child{color:var(--cream);font-weight:700;}
+  .hours-table td:last-child{color:var(--ink-soft);text-align:right;}
+  .hours-table tr.hot td:last-child{color:var(--pink);font-weight:800;}
+  .visit-card{
+    background:var(--ink-2);border:1px solid var(--violet);border-radius:var(--radius);padding:36px;
+  }
+  .visit-card .row{display:flex;gap:16px;align-items:flex-start;margin-top:22px;}
+  .visit-card .row:first-of-type{margin-top:24px;}
+  .visit-card .row svg{width:22px;height:22px;color:var(--teal);flex:none;margin-top:2px;}
+  .visit-card .row strong{display:block;color:var(--cream);font-size:.98rem;}
+  .visit-card .row span{color:var(--ink-soft);font-size:.9rem;}
+  .visit-card .map-fake{
+    margin-top:26px;border-radius:16px;overflow:hidden;height:150px;position:relative;
+    background:
+      linear-gradient(160deg, var(--ink-3), var(--ink));
+    border:1px solid rgba(255,249,242,.12);
+  }
+  .visit-card .map-fake svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5;}
+  .visit-card .map-fake .pin{
+    position:absolute;top:44%;left:52%;transform:translate(-50%,-100%);
+    color:var(--pink);width:34px;height:34px;filter:drop-shadow(0 6px 10px rgba(255,62,127,.5));
+  }
+
+  /* ===================== CTA BAND ===================== */
+  .cta-band{
+    padding:110px 0;position:relative;overflow:hidden;
+    background:linear-gradient(120deg, var(--ink-2), var(--ink));
+  }
+  .cta-band .glow{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(110px);opacity:.35;}
+  .cta-band .glow.a{background:var(--pink);top:-180px;left:-120px;}
+  .cta-band .glow.b{background:var(--teal);bottom:-200px;right:-140px;}
+  .cta-inner{position:relative;text-align:center;max-width:680px;margin:0 auto;}
+  .cta-inner h2{font-size:clamp(2.1rem,5vw,3.4rem);color:var(--cream);line-height:1.08;}
+  .cta-inner p{margin-top:18px;color:var(--ink-soft);font-size:1.08rem;}
+  .cta-actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:34px;}
+
+  /* ===================== FOOTER ===================== */
+  footer{padding:64px 0 34px;border-top:1px solid var(--violet);}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;}
+  .foot-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.2rem;color:var(--cream);margin-bottom:14px;}
+  .foot-logo svg{width:28px;height:28px;color:var(--amber);}
+  .foot-about p{color:var(--ink-soft);font-size:.92rem;max-width:32ch;}
+  .foot-social{display:flex;gap:10px;margin-top:20px;}
+  .foot-social a{
+    width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,249,242,.2);
+    display:flex;align-items:center;justify-content:center;color:var(--cream);
+    transition:border-color .25s ease, color .25s ease, transform .25s ease;
+  }
+  .foot-social a:hover{border-color:var(--pink);color:var(--pink);transform:translateY(-3px);}
+  .foot-social svg{width:17px;height:17px;}
+  .foot-col h5{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);font-weight:700;margin-bottom:16px;}
+  .foot-col ul{display:flex;flex-direction:column;gap:11px;}
+  .foot-col a, .foot-col span{color:var(--ink-soft);font-size:.92rem;}
+  .foot-col a:hover{color:var(--cream);}
+  .foot-bottom{
+    margin-top:54px;padding-top:24px;border-top:1px solid rgba(255,249,242,.08);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:.82rem;color:var(--ink-faint);
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 1024px){
+    .about-grid,.party-layout,.visit-grid{grid-template-columns:1fr;}
+    .party-media{position:static;}
+    .session-grid{grid-template-columns:repeat(2,1fr);}
+    .amen-grid{grid-template-columns:repeat(2,1fr);}
+    .testi-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(3,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-side{margin-top:10px;}
+  }
+  @media (max-width: 860px){
+    nav.primary-links,.nav-cta{display:none;}
+    .burger{display:flex;}
+    .about-media .float-card{position:static;margin-top:-40px;margin-left:20px;width:fit-content;}
+    .session-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;}
+    .gallery-grid a.wide{grid-column:span 2;}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:30px;}
+  }
+  @media (max-width: 560px){
+    .wrap{padding:0 20px;}
+    .hero{padding:130px 0 90px;}
+    .hero-cta{flex-direction:column;align-items:stretch;}
+    .hero-cta .btn{width:100%;}
+    .party-card{grid-template-columns:1fr;text-align:left;}
+    .party-card .pcost{text-align:left;}
+    .about-list{grid-template-columns:1fr;}
+    .amen-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .foot-grid{grid-template-columns:1fr;gap:30px;}
+    .foot-bottom{flex-direction:column;}
+    .visit-card{padding:26px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg style="display:none" aria-hidden="true">
+<defs>
+  <symbol id="ic-skate" viewBox="0 0 24 24"><path d="M3 18h15.5a2.5 2.5 0 0 0 0-5H15V6.5A2.5 2.5 0 0 0 12.5 4H10a2 2 0 0 0-2 2v7H5"/><circle cx="6.5" cy="19.5" r="1.5"/><circle cx="11" cy="19.5" r="1.5"/><circle cx="15.5" cy="19.5" r="1.5"/></symbol>
+  <symbol id="ic-pizza" viewBox="0 0 24 24"><path d="M3 5.5 12 2l9 3.5-9 16.5-9-16.5Z"/><path d="M5.4 9.8h13.2"/><circle cx="10" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="14.5" cy="15.5" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-joystick" viewBox="0 0 24 24"><path d="M12 3v6"/><circle cx="12" cy="3" r="2.2"/><rect x="4" y="9" width="16" height="11" rx="3"/><circle cx="9" cy="14.5" r="1.4" fill="currentColor" stroke="none"/><path d="M15 13.5v3M13.5 15h3"/></symbol>
+  <symbol id="ic-balloon" viewBox="0 0 24 24"><path d="M12 15c3.5 0 6-3 6-6.5A6 6 0 0 0 6 8.5C6 12 8.5 15 12 15Z"/><path d="M12 15v3M10 21c0-1.3 1-2 2-2s2 .7 2 2"/></symbol>
+  <symbol id="ic-disco" viewBox="0 0 24 24"><circle cx="12" cy="11" r="6"/><path d="M12 2v3M6 6l2 2M18 6l-2 2M4 11h3M17 11h3M12 20l-2-3h4l-2 3Z"/></symbol>
+  <symbol id="ic-wifi" viewBox="0 0 24 24"><path d="M3 8.5a15 15 0 0 1 18 0M6.5 12.2a10 10 0 0 1 11 0M10 15.8a5 5 0 0 1 4 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-parking" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h3.2a2.8 2.8 0 1 1 0 5.6H9"/></symbol>
+  <symbol id="ic-sofa" viewBox="0 0 24 24"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3Z"/><path d="M4 16v3M20 16v3"/></symbol>
+  <symbol id="ic-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6" fill="currentColor" stroke="none"/><path d="M12 8v5l4 2M8 11h4M9.5 21c-2.2-.4-4-2.3-4-5 0-2.9 2.3-5.2 5.2-5.2"/><circle cx="16.5" cy="18" r="3"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.5C5 14.6 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M6 3h3l1.5 4.5L8 9.5a12 12 0 0 0 6.5 6.5l2-2.5L21 15v3a2 2 0 0 1-2 2C10.7 20 4 13.3 4 5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.6 6.3 20.6l1.2-6.4L2.8 9.7l6.4-.8L12 3Z"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="ic-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-face" viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3V3Z"/></symbol>
+  <symbol id="ic-tiktok" viewBox="0 0 24 24"><path d="M14 3v10.5a2.7 2.7 0 1 1-2.3-2.67M14 3a5 5 0 0 0 5 5"/></symbol>
+  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="ic-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+</defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
+  <div class="wrap nav-row">
+    <a href="#top" class="logo"><svg viewBox="0 0 24 24"><use href="#ic-skate"/></svg>828<span class="dot">Sk8te</span></a>
+    <nav class="primary-links">
+      <a href="#sessions">Sessions</a>
+      <a href="#parties">Parties</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#visit">Hours &amp; Visit</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#visit" class="btn btn-ghost">(828) 555-0192</a>
+      <a href="#book" class="btn btn-primary">Book a Session</a>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+      <svg><use href="#ic-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#sessions">Sessions</a>
+  <a href="#parties">Parties</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#amenities">Amenities</a>
+  <a href="#visit">Hours &amp; Visit</a>
+  <a href="#book" class="btn btn-primary">Book a Session</a>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-photo">
+      <img src="https://images.unsplash.com/photo-1783197970784-b5edcafb7de4?q=80&w=1920&auto=format&fit=crop" alt="Bright roller skating arena building exterior, glowing at dusk" loading="eager">
+    </div>
+    <div class="hero-bg"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="pill-tag"><svg><use href="#ic-shield"/></svg>Family-owned &amp; operated</span>
+            <span class="pill-tag"><svg><use href="#ic-sparkle"/></svg>Ages 3 to 103</span>
+          </div>
+          <h1>SKATE.<br>LAUGH.<br>REPEAT.</h1>
+          <p class="lede">828Sk8te is Western North Carolina's family skate spot — wide-open rink, retro lights, real pizza, and a whole afternoon nobody wants to leave. Bring the kids, bring the grandparents, bring your best moves.</p>
+          <div class="hero-cta">
+            <a href="#book" class="btn btn-primary">Book a Session <svg class="icon" style="width:18px;height:18px;color:inherit"><use href="#ic-arrow"/></svg></a>
+            <a href="#parties" class="btn btn-ghost">Plan a Birthday Party</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="h-label">Tonight at the rink</div>
+          <ul>
+            <li><svg><use href="#ic-clock"/></svg>Open Skate · 4:00–8:00 PM</li>
+            <li><svg><use href="#ic-disco"/></svg>Neon lights &amp; live DJ every session</li>
+            <li><svg><use href="#ic-skate"/></svg>Skate rental included, all sizes</li>
+            <li><svg><use href="#ic-pizza"/></svg>Snack bar open till close</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="rail"></span>Scroll</div>
+  </section>
+
+  <!-- Signature skate-trail divider -->
+  <div class="trail" aria-hidden="true">
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="trailGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ff3e7f"/>
+          <stop offset="50%" stop-color="#ffb238"/>
+          <stop offset="100%" stop-color="#2fe6c4"/>
+        </linearGradient>
+      </defs>
+      <path id="trailPath" d="M0,45 C150,90 300,0 450,45 C600,90 750,0 900,45 C1000,72 1100,20 1200,45" fill="none" stroke="url(#trailGrad)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.85"/>
+      <circle r="6" fill="#fff9f2">
+        <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#trailPath"/>
+        </animateMotion>
+      </circle>
+    </svg>
+  </div>
+
+  <!-- ============ MARQUEE STRIP ============ -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span><svg><use href="#ic-skate"/></svg>OPEN SKATE</span>
+      <span><svg><use href="#ic-balloon"/></svg>BIRTHDAY PARTIES</span>
+      <span><svg><use href="#ic-disco"/></svg>ADULT GLOW NIGHTS</span>
+      <span><svg><use href="#ic-joystick"/></svg>FULL ARCADE</span>
+      <span><svg><use href="#ic-pizza"/></svg>SNACK BAR</span>
+      <span><svg><use href="#ic-skate"/></svg>OPEN SKATE</span>
+      <span><svg><use href="#ic-balloon"/></svg>BIRTHDAY PARTIES</span>
+      <span><svg><use href="#ic-disco"/></svg>ADULT GLOW NIGHTS</span>
+      <span><svg><use href="#ic-joystick"/></svg>FULL ARCADE</span>
+      <span><svg><use href="#ic-pizza"/></svg>SNACK BAR</span>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about">
+    <div class="wrap about-grid">
+      <div class="about-media reveal">
+        <div class="frame">
+          <img src="https://images.unsplash.com/photo-1640100801847-2938b9589742?q=80&w=1200&auto=format&fit=crop" alt="A skater gliding next to a glowing disco ball, capturing the fun of an indoor rink">
+        </div>
+        <div class="float-card">
+          <svg><use href="#ic-star"/></svg>
+          <div><strong>4.9/5</strong><span>from over 600 skate families</span></div>
+        </div>
+      </div>
+      <div class="about-copy reveal">
+        <div class="eyebrow">Our Story</div>
+        <h2>A rink built for every kind of family</h2>
+        <p>828Sk8te started with one idea: give Western North Carolina a place where three generations can hang out under the same roof — no screens required. Our floor is smooth enough for first-timers and fast enough for the kid who thinks they're the next roller derby star.</p>
+        <p>Whether you're here for a Tuesday afternoon session, a Friday night glow skate, or your kiddo's very first birthday party on wheels, our staff is right there with wrist guards, patience, and a great playlist.</p>
+        <ul class="about-list">
+          <li><svg><use href="#ic-check"/></svg>Skate rental for toddlers through adults</li>
+          <li><svg><use href="#ic-check"/></svg>Certified skate monitors on the floor</li>
+          <li><svg><use href="#ic-check"/></svg>Non-skater lounge for parents &amp; grandparents</li>
+          <li><svg><use href="#ic-check"/></svg>Locally sourced snack bar &amp; pizza</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SESSIONS ============ -->
+  <section class="sessions" id="sessions">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Sessions</div>
+        <h2>Find your time on the floor</h2>
+        <p>Every session includes skate rental, a monitored floor, and music that makes it impossible to stand still.</p>
+      </div>
+      <div class="session-grid reveal-stagger">
+        <div class="session-card reveal" style="--i:0">
+          <div class="ic"><svg><use href="#ic-skate"/></svg></div>
+          <h3>Open Skate</h3>
+          <div class="when">Tue–Thu · 4–8 PM</div>
+          <p>Our everyday session — perfect for an after-school outing or a low-key date night.</p>
+          <div class="price">$9 <small>/ skater, rental incl.</small></div>
+        </div>
+        <div class="session-card reveal" style="--i:1">
+          <div class="ic"><svg><use href="#ic-sofa"/></svg></div>
+          <h3>Family Day</h3>
+          <div class="when">Sunday · 12–6 PM</div>
+          <p>Slower music, brighter lights, and a family-of-four bundle that actually saves you money.</p>
+          <div class="price">$28 <small>/ family of 4</small></div>
+        </div>
+        <div class="session-card reveal" style="--i:2">
+          <div class="ic"><svg><use href="#ic-disco"/></svg></div>
+          <h3>Adult Glow Night</h3>
+          <div class="when">Friday · 9–11 PM · 21+</div>
+          <p>Blacklight paint, a live DJ, and a cash bar. The rink, all grown up.</p>
+          <div class="price">$15 <small>/ person</small></div>
+        </div>
+        <div class="session-card reveal" style="--i:3">
+          <div class="ic"><svg><use href="#ic-access"/></svg></div>
+          <h3>Homeschool &amp; Groups</h3>
+          <div class="when">Weekday Mornings · By reservation</div>
+          <p>Discounted weekday sessions for homeschool co-ops, scouts, and school field trips.</p>
+          <div class="price">$6 <small>/ skater, groups of 10+</small></div>
+        </div>
+        <div class="session-card reveal" style="--i:4">
+          <div class="ic"><svg><use href="#ic-joystick"/></svg></div>
+          <h3>Saturday All-Day</h3>
+          <div class="when">Saturday · 10 AM–11 PM</div>
+          <p>Come and go all day — one wristband covers open skate, arcade tokens included.</p>
+          <div class="price">$18 <small>/ person, all-day pass</small></div>
+        </div>
+        <div class="session-card reveal" style="--i:5">
+          <div class="ic"><svg><use href="#ic-shield"/></svg></div>
+          <h3>Private Rink Buyout</h3>
+          <div class="when">By reservation · Any day</div>
+          <p>Close the whole rink for your company picnic, fundraiser, or reunion.</p>
+          <div class="price">Custom <small>quote — call to book</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTIES ============ -->
+  <section class="parties" id="parties">
+    <div class="wrap party-layout">
+      <div class="party-media reveal">
+        <div class="eyebrow">Birthday Parties</div>
+        <h2 style="font-size:clamp(1.8rem,3.4vw,2.4rem);color:var(--cream);margin-bottom:20px;">The party that skates itself</h2>
+        <div class="frame">
+          <img src="https://images.unsplash.com/photo-1756621716318-9eec89d42715?q=80&w=1000&auto=format&fit=crop" alt="Kids standing by a colorful balloon arch at a birthday party">
+        </div>
+      </div>
+      <div class="party-cards">
+        <div class="party-card reveal">
+          <div class="ic" style="width:44px;height:44px;border-radius:12px;background:rgba(47,230,196,.14);display:flex;align-items:center;justify-content:center;color:var(--teal);"><svg><use href="#ic-balloon"/></svg></div>
+          <div>
+            <span class="badge">Roller</span>
+            <h4>The Roller Package</h4>
+            <p>1-hour open skate session, private table, skate rental, and juice for up to 10 kids.</p>
+          </div>
+          <div class="pcost">$129<small>base, 10 kids</small></div>
+        </div>
+        <div class="party-card featured reveal">
+          <div class="ic" style="width:44px;height:44px;border-radius:12px;background:rgba(255,62,127,.16);display:flex;align-items:center;justify-content:center;color:var(--pink);"><svg><use href="#ic-pizza"/></svg></div>
+          <div>
+            <span class="badge">Most popular</span>
+            <h4>The Rink Star Package</h4>
+            <p>90 minutes on the floor, private party room, pizza &amp; drinks, and a dedicated party host.</p>
+          </div>
+          <div class="pcost">$219<small>base, 12 kids</small></div>
+        </div>
+        <div class="party-card reveal">
+          <div class="ic" style="width:44px;height:44px;border-radius:12px;background:rgba(255,178,56,.16);display:flex;align-items:center;justify-content:center;color:var(--amber);"><svg><use href="#ic-disco"/></svg></div>
+          <div>
+            <span class="badge">VIP</span>
+            <h4>The VIP Glow Package</h4>
+            <p>2-hour private rink buyout, blacklight theme, pizza &amp; drinks, arcade tokens, custom playlist.</p>
+          </div>
+          <div class="pcost">$389<small>base, up to 20 kids</small></div>
+        </div>
+        <div class="party-card reveal">
+          <div class="ic" style="width:44px;height:44px;border-radius:12px;background:rgba(255,249,242,.08);display:flex;align-items:center;justify-content:center;color:var(--cream);"><svg><use href="#ic-check"/></svg></div>
+          <div>
+            <span class="badge" style="background:var(--ink-3);color:var(--cream);">Add-on</span>
+            <h4>Extras &amp; Add-ons</h4>
+            <p>Add balloon garlands, a photo backdrop, cake service, or extra guest slots to any package.</p>
+          </div>
+          <div class="pcost">From $15<small>per add-on</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature skate-trail divider (reversed) -->
+  <div class="trail" aria-hidden="true">
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="none" style="transform:scaleY(-1)">
+      <path d="M0,45 C150,90 300,0 450,45 C600,90 750,0 900,45 C1000,72 1100,20 1200,45" fill="none" stroke="url(#trailGrad)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.85"/>
+    </svg>
+  </div>
+
+  <!-- ============ AMENITIES ============ -->
+  <section class="amenities" id="amenities">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="eyebrow">While you're here</div>
+        <h2>Everything a family day needs</h2>
+        <p class="center">More than a rink — a whole afternoon under one roof.</p>
+      </div>
+      <div class="amen-grid reveal-stagger">
+        <div class="amen-card reveal" style="--i:0"><div class="ic"><span><svg><use href="#ic-skate"/></svg></span></div><h4>Skate Rental</h4><p>Quad &amp; inline, toddler through adult XXL.</p></div>
+        <div class="amen-card reveal" style="--i:1"><div class="ic"><span><svg><use href="#ic-joystick"/></svg></span></div><h4>Arcade Zone</h4><p>Classic and modern games for every age.</p></div>
+        <div class="amen-card reveal" style="--i:2"><div class="ic"><span><svg><use href="#ic-pizza"/></svg></span></div><h4>Snack Bar</h4><p>Pizza, nachos, slushies, and fresh popcorn.</p></div>
+        <div class="amen-card reveal" style="--i:3"><div class="ic"><span><svg><use href="#ic-balloon"/></svg></span></div><h4>Private Party Rooms</h4><p>Two rooms sized for 10 or 20 guests.</p></div>
+        <div class="amen-card reveal" style="--i:4"><div class="ic"><span><svg><use href="#ic-sofa"/></svg></span></div><h4>Lounge Seating</h4><p>Comfortable spot for non-skaters to watch.</p></div>
+        <div class="amen-card reveal" style="--i:5"><div class="ic"><span><svg><use href="#ic-access"/></svg></span></div><h4>Fully Accessible</h4><p>Ramp access and rink-side seating.</p></div>
+        <div class="amen-card reveal" style="--i:6"><div class="ic"><span><svg><use href="#ic-wifi"/></svg></span></div><h4>Free Wi-Fi</h4><p>Because someone's always waiting on a call.</p></div>
+        <div class="amen-card reveal" style="--i:7"><div class="ic"><span><svg><use href="#ic-parking"/></svg></span></div><h4>Free Parking</h4><p>Well-lit lot, right at the front door.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Gallery</div>
+        <h2>A look at the good times</h2>
+        <p>Real sessions, real families, real questionable dance moves.</p>
+      </div>
+      <div class="gallery-grid reveal-stagger">
+        <a href="#" class="tall reveal" style="--i:0" data-cap="Golden-hour skate session">
+          <img src="https://images.unsplash.com/photo-1578057183197-423269e14014?q=80&w=800&auto=format&fit=crop" alt="Close-up of blue and white roller skates">
+        </a>
+        <a href="#" class="wide reveal" style="--i:1" data-cap="Adult Glow Night">
+          <img src="https://images.unsplash.com/photo-1783197970806-13a82d05c3be?q=80&w=1200&auto=format&fit=crop" alt="A blue building lit up with pink neon signage at night">
+        </a>
+        <a href="#" class="reveal" style="--i:2" data-cap="Two friends, one rink">
+          <img src="https://images.unsplash.com/photo-1761089867735-abc1ce8e2eca?q=80&w=800&auto=format&fit=crop" alt="An assortment of colorful roller skates displayed in a row">
+        </a>
+        <a href="#" class="reveal" style="--i:3" data-cap="Family celebration">
+          <img src="https://images.unsplash.com/photo-1682292508562-d93da8eaf271?q=80&w=800&auto=format&fit=crop" alt="A pile of skateboards and roller skates stacked together">
+        </a>
+        <a href="#" class="reveal" style="--i:4" data-cap="First skate of the day">
+          <img src="https://images.unsplash.com/photo-1680107011401-329389133d3b?q=80&w=800&auto=format&fit=crop" alt="A woman standing in front of a skating rink">
+        </a>
+        <a href="#" class="wide reveal" style="--i:5" data-cap="Sunday Family Day">
+          <img src="https://images.unsplash.com/photo-1593029352324-5d8a5230d224?q=80&w=1200&auto=format&fit=crop" alt="People walking inside a bright, modern indoor building">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testi">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="eyebrow">Skate Families</div>
+        <h2>What Western NC is saying</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="stars"><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg></div>
+          <p>"We booked the Rink Star package for my son's 8th birthday and honestly didn't lift a finger. The staff ran the whole show and the kids are still talking about it."</p>
+          <div class="who"><div class="avatar">JM</div><div><strong>Janelle M.</strong><span>Murphy, NC</span></div></div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="stars"><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg></div>
+          <p>"Adult Glow Night is our new date night. Cash bar, great DJ, and I haven't laughed that hard falling down in years."</p>
+          <div class="who"><div class="avatar">DT</div><div><strong>Derek T.</strong><span>Andrews, NC</span></div></div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="stars"><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg><svg><use href="#ic-star"/></svg></div>
+          <p>"Three generations of our family went on Family Day — grandma included. There's a comfy lounge for anyone who'd rather cheer than skate."</p>
+          <div class="who"><div class="avatar">RP</div><div><strong>Renee P.</strong><span>Hayesville, NC</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT ============ -->
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div class="reveal">
+        <div class="eyebrow">Hours</div>
+        <h2 style="font-size:clamp(1.8rem,3.4vw,2.4rem);color:var(--cream);">When to find us</h2>
+        <table class="hours-table">
+          <tr><td>Monday</td><td>Closed — private events</td></tr>
+          <tr><td>Tuesday – Thursday</td><td>4:00 PM – 8:00 PM</td></tr>
+          <tr class="hot"><td>Friday</td><td>4:00 PM – 11:00 PM (Glow Night 9–11)</td></tr>
+          <tr><td>Saturday</td><td>10:00 AM – 11:00 PM</td></tr>
+          <tr><td>Sunday</td><td>12:00 PM – 6:00 PM (Family Day)</td></tr>
+        </table>
+      </div>
+      <div class="visit-card reveal" id="book">
+        <div class="eyebrow" style="margin-bottom:0;">Visit &amp; Book</div>
+        <div class="row"><svg><use href="#ic-pin"/></svg><div><strong>123 Skate Way</strong><span>Murphy, NC 28906</span></div></div>
+        <div class="row"><svg><use href="#ic-phone"/></svg><div><strong>(828) 555-0192</strong><span>Call or text for group bookings</span></div></div>
+        <div class="row"><svg><use href="#ic-mail"/></svg><div><strong>hello@828sk8te.com</strong><span>Party &amp; event inquiries</span></div></div>
+        <div class="map-fake" aria-hidden="true">
+          <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg"><path d="M0 40 H400 M0 90 H400 M60 0 V150 M180 0 V150 M300 0 V150" stroke="#3a2c86" stroke-width="1.5"/></svg>
+          <svg class="pin" viewBox="0 0 24 24" fill="currentColor" stroke="none"><use href="#ic-pin"/></svg>
+        </div>
+        <a href="tel:+18285550192" class="btn btn-primary btn-block" style="margin-top:26px;">Call to Book a Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BAND ============ -->
+  <section class="cta-band">
+    <div class="glow a"></div>
+    <div class="glow b"></div>
+    <div class="wrap cta-inner reveal">
+      <h2>Ready to roll?</h2>
+      <p>Grab your skates — or let us fit you with a pair — and come see why 828Sk8te is Western North Carolina's favorite family night out.</p>
+      <div class="cta-actions">
+        <a href="tel:+18285550192" class="btn btn-primary">Book Your Skate Session</a>
+        <a href="#parties" class="btn btn-ghost">Plan a Birthday Party</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <div class="foot-logo"><svg viewBox="0 0 24 24"><use href="#ic-skate"/></svg>828Sk8te</div>
+        <p>Western North Carolina's family-owned roller rink. Open skate, birthday parties, and glow nights for ages 3 to 103.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Instagram"><svg><use href="#ic-insta"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg><use href="#ic-face"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg><use href="#ic-tiktok"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#sessions">Sessions</a></li>
+          <li><a href="#parties">Birthday Parties</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Visit</h5>
+        <ul>
+          <li><span>123 Skate Way</span></li>
+          <li><span>Murphy, NC 28906</span></li>
+          <li><a href="tel:+18285550192">(828) 555-0192</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Hours</h5>
+        <ul>
+          <li><span>Tue–Thu 4–8 PM</span></li>
+          <li><span>Fri 4–11 PM</span></li>
+          <li><span>Sat 10 AM–11 PM</span></li>
+          <li><span>Sun 12–6 PM</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 828Sk8te. All wheels reserved.</span>
+      <span>Designed for families across Cherokee, Clay &amp; Graham Counties.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky header state
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', () => {
+    const open = panel.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.innerHTML = open ? '<svg><use href="#ic-x"/></svg>' : '<svg><use href="#ic-menu"/></svg>';
+  });
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    panel.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    burger.innerHTML = '<svg><use href="#ic-menu"/></svg>';
+  }));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.14, rootMargin: '0px 0px -60px 0px'});
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in-view'));
+  }
+</script>
+
+</body>
+</html>
